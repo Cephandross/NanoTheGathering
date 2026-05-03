@@ -1,0 +1,44 @@
+.mana-pool {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mana-pip {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-gold-dark);
+  background: var(--color-bg-raised);
+}
+
+.mana-pip-label {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--color-text-disabled);
+  line-height: 1;
+}
+
+/* Filled pip — color by mana type */
+.mana-pip--W.mana-pip--filled { background: var(--mana-W-bg); border-color: var(--mana-W-bg); }
+.mana-pip--W.mana-pip--filled .mana-pip-label { color: var(--mana-W-text); }
+
+.mana-pip--U.mana-pip--filled { background: var(--mana-U-bg); border-color: var(--mana-U-bg); }
+.mana-pip--U.mana-pip--filled .mana-pip-label { color: var(--mana-U-text); }
+
+.mana-pip--B.mana-pip--filled { background: var(--mana-B-bg); border-color: var(--mana-B-bg); }
+.mana-pip--B.mana-pip--filled .mana-pip-label { color: var(--mana-B-text); }
+
+.mana-pip--R.mana-pip--filled { background: var(--mana-R-bg); border-color: var(--mana-R-bg); }
+.mana-pip--R.mana-pip--filled .mana-pip-label { color: var(--mana-R-text); }
+
+.mana-pip--G.mana-pip--filled { background: var(--mana-G-bg); border-color: var(--mana-G-bg); }
+.mana-pip--G.mana-pip--filled .mana-pip-label { color: var(--mana-G-text); }
+
+.mana-pip--C.mana-pip--filled { background: var(--mana-C-bg); border-color: var(--color-gold-dark); }
+.mana-pip--C.mana-pip--filled .mana-pip-label { color: var(--mana-C-text); }

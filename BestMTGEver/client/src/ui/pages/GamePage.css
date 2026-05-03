@@ -1,0 +1,283 @@
+/* ─── Game Page Layout ───────────────────────────────────────────────────── */
+
+.game-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-deep);
+  overflow: hidden;
+}
+
+/* ─── Idle / Waiting State ───────────────────────────────────────────────── */
+
+.game-idle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-idle-panel {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-gold-shadow);
+  border-radius: 6px;
+  padding: 32px 40px;
+  text-align: center;
+  min-width: 360px;
+}
+
+.game-idle-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+  margin-bottom: 16px;
+}
+
+.game-idle-subtitle {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+}
+
+.game-idle-ip {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+  padding: 8px 12px;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+}
+
+.game-idle-ip strong {
+  color: var(--color-gold);
+  font-style: normal;
+}
+
+/* Player connection status rows */
+.game-idle-players {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.idle-player-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-disabled);
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--color-gold-dark);
+  background: var(--color-bg-raised);
+}
+
+.idle-player-row.idle-player--connected {
+  color: var(--color-text-secondary);
+  border-color: var(--color-gold-shadow);
+}
+
+.idle-player-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-disabled);
+  flex-shrink: 0;
+}
+
+.idle-player--connected .idle-player-dot {
+  background: var(--color-success);
+}
+
+.idle-deck-check {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-success);
+}
+
+/* Deck selector */
+.game-idle-deck-row {
+  margin-bottom: 20px;
+}
+
+.idle-deck-select {
+  width: 100%;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-shadow);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.idle-deck-select:focus {
+  border-color: var(--color-gold);
+}
+
+.idle-no-decks {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--color-text-disabled);
+}
+
+/* ─── Active Game Board ──────────────────────────────────────────────────── */
+
+.game-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 284px;
+  overflow: hidden;
+}
+
+/* Main board column — grid keeps zones proportional to viewport height */
+.board-main {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+  border-right: 1px solid var(--color-gold-dark);
+  min-height: 0;
+}
+
+/* Center strip between the two battlefields */
+.board-center-strip {
+  background: var(--color-bg-deep);
+  border-top: 1px solid var(--color-gold-dark);
+  border-bottom: 1px solid var(--color-gold-dark);
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-disabled);
+  flex-shrink: 0;
+}
+
+/* Right sidebar */
+.board-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-base);
+  padding: 12px;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+/* ─── Finished Overlay ───────────────────────────────────────────────────── */
+
+.game-finished-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 3, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.game-finished-panel {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 40px 48px;
+  text-align: center;
+  min-width: 360px;
+}
+
+.game-finished-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.game-finished-reason {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin-bottom: 28px;
+}
+
+.game-finished-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* ─── Zoom Modal ─────────────────────────────────────────────────────────── */
+
+.zoom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 3, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+}
+
+.zoom-modal {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  max-width: 640px;
+}
+
+.zoom-card-image {
+  width: 280px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.zoom-card-details {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-gold-shadow);
+  border-radius: 6px;
+  padding: 16px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zoom-card-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+
+.zoom-card-type {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.zoom-card-pt {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.zoom-card-counters {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-gold-muted);
+}

@@ -1,0 +1,240 @@
+/* ─── Rules Page ──────────────────────────────────────────────────────────── */
+
+.rules-page {
+  min-height: calc(100vh - 48px);
+  background: var(--color-bg-deep);
+  padding: 48px 20px 80px;
+}
+
+.rules-container {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* ─── Hero ────────────────────────────────────────────────────────────────── */
+
+.rules-hero {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.rules-title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+
+.rules-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.rules-divider {
+  width: 150px;
+  height: 1px;
+  background: var(--color-gold-shadow);
+  margin: 36px auto 40px;
+  position: relative;
+}
+
+.rules-divider::before {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg-deep);
+  padding: 0 10px;
+  color: var(--color-gold);
+  font-size: 14px;
+}
+
+/* ─── Sections ────────────────────────────────────────────────────────────── */
+
+.rules-section {
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  background: var(--color-bg-surface);
+  overflow: hidden;
+}
+
+.rules-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.rules-section-header:hover {
+  background: var(--color-bg-hover);
+}
+
+.rules-section-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.rules-section-chevron {
+  font-size: 10px;
+  color: var(--color-text-disabled);
+}
+
+.rules-section-body {
+  padding: 4px 24px 24px;
+  border-top: 1px solid var(--color-gold-dark);
+}
+
+/* ─── Prose ───────────────────────────────────────────────────────────────── */
+
+.rules-section-body p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin: 16px 0 12px;
+}
+
+.rules-section-body strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.rules-section-body em {
+  color: var(--color-gold-muted);
+  font-style: italic;
+}
+
+.rules-section-body code {
+  font-family: var(--font-body);
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 13px;
+  color: var(--color-gold-muted);
+}
+
+/* ─── Lists ───────────────────────────────────────────────────────────────── */
+
+.rules-list {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.rules-list li {
+  margin-bottom: 6px;
+}
+
+.rules-list--ordered {
+  list-style: decimal;
+}
+
+.rules-list--ordered li {
+  margin-bottom: 14px;
+}
+
+.rules-list--ordered strong {
+  color: var(--color-text-primary);
+}
+
+.rules-list .rules-list {
+  margin-top: 6px;
+  list-style: disc;
+}
+
+/* ─── Keyword Grid ────────────────────────────────────────────────────────── */
+
+.rules-keyword-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.rules-keyword-entry {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.rules-keyword-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.rules-keyword-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── Nano Mechanics ──────────────────────────────────────────────────────── */
+
+.rules-nano-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.rules-nano-card {
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-shadow);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.rules-nano-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+  margin-bottom: 8px;
+}
+
+.rules-nano-rule {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+
+.rules-footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gold-dark);
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-disabled);
+  font-style: italic;
+  text-align: center;
+}

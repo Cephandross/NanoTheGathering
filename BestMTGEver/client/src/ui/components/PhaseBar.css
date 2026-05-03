@@ -1,0 +1,58 @@
+.phase-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.phase-bar-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.phase-pill {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 2px 5px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: default;
+}
+
+.phase-pill--active {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+  border-color: var(--color-gold);
+}
+
+.phase-pill--done {
+  background: transparent;
+  color: var(--color-gold-muted);
+  border-color: var(--color-gold-dark);
+}
+
+.phase-pill--upcoming {
+  background: transparent;
+  color: var(--color-text-disabled);
+  border-color: transparent;
+}
+
+.phase-bar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.phase-bar-turn {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.phase-bar-priority {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--color-gold-muted);
+}

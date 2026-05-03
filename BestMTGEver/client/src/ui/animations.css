@@ -1,0 +1,214 @@
+/*
+ * NanoTheGathering — Animation Keyframes
+ *
+ * All keyframes are wrapped in prefers-reduced-motion so users who prefer
+ * reduced motion see instant transitions instead of animations.
+ *
+ * CSS classes (.anim-*) are added/removed by gameStore.triggerAnimation().
+ * Floating labels (.floating-label) are transient DOM elements created by
+ * animations.js for DAMAGE_FLOAT and LIFE_CHANGE hints.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ── Keyframe definitions ─────────────────────────────────────────────── */
+
+  /* Card slides from library indicator (top-right area) to hand */
+  @keyframes card-draw {
+    from {
+      opacity: 0;
+      transform: translate(120px, -80px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+
+  /* Card lifts from hand toward the stack panel, then fades */
+  @keyframes card-cast {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1.0); }
+    40%  { opacity: 1; transform: translate(60px, -40px) scale(1.05); }
+    100% { opacity: 0; transform: translate(100px, -60px) scale(0.9); }
+  }
+
+  /* Card rotates 90° into the tapped state */
+  @keyframes card-tap {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(90deg); }
+  }
+
+  /* Card rotates back from 90° to upright */
+  @keyframes card-untap {
+    from { transform: rotate(90deg); }
+    to   { transform: rotate(0deg); }
+  }
+
+  /* Permanent fades in and rises slightly from below the zone */
+  @keyframes permanent-enters {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Permanent fades out and sinks slightly */
+  @keyframes permanent-dies {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* Permanent spins 180° and fades when exiled */
+  @keyframes permanent-exiles {
+    from {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+    to {
+      opacity: 0;
+      transform: rotate(180deg);
+    }
+  }
+
+  /* Floating damage number rises and fades — applied to transient elements */
+  @keyframes damage-float {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+
+  /* Life change indicator rises slightly and fades — applied to transient elements */
+  @keyframes life-change {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
+
+  /* Stack item slides in from the right */
+  @keyframes stack-push {
+    from {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Stack item collapses downward and fades */
+  @keyframes stack-resolve {
+    from {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    to {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+
+  /* Counter badge bounces in from nothing */
+  @keyframes counter-add {
+    0%   { transform: scale(0); }
+    70%  { transform: scale(1.1); }
+    100% { transform: scale(1.0); }
+  }
+
+  /* ── Animation trigger classes (added/removed by gameStore) ───────────── */
+
+  /* CSS animation overrides transition for the same property, so these
+     will suppress Card.css transitions for transform while active. */
+
+  .anim-card-draw {
+    animation: card-draw 350ms ease-out forwards;
+  }
+
+  .anim-card-cast {
+    animation: card-cast 400ms ease-in-out forwards;
+  }
+
+  .anim-card-tap {
+    animation: card-tap 200ms ease-in-out forwards;
+  }
+
+  .anim-card-untap {
+    animation: card-untap 200ms ease-in-out forwards;
+  }
+
+  .anim-permanent-enters {
+    animation: permanent-enters 400ms ease-out forwards;
+  }
+
+  .anim-permanent-dies {
+    animation: permanent-dies 500ms ease-in forwards;
+  }
+
+  .anim-permanent-exiles {
+    animation: permanent-exiles 400ms ease-in-out forwards;
+  }
+
+  /* DAMAGE_FLOAT and LIFE_CHANGE visuals are handled by floating DOM elements
+     created in animations.js. These classes are still applied to the target
+     element by gameStore (for timing), but carry no visual of their own. */
+  .anim-damage-float {}
+  .anim-life-change {}
+
+  .anim-stack-push {
+    animation: stack-push 250ms ease-out forwards;
+  }
+
+  .anim-stack-resolve {
+    transform-origin: top;
+    animation: stack-resolve 300ms ease-in forwards;
+  }
+
+  .anim-counter-add {
+    animation: counter-add 300ms ease-out forwards;
+  }
+
+  /* ── Floating label elements (transient, created by animations.js) ─────── */
+
+  .floating-label {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .floating-label.damage-label {
+    color: var(--color-danger);
+    animation: damage-float 600ms ease-out forwards;
+  }
+
+  .floating-label.life-label {
+    color: var(--color-success);
+    animation: life-change 500ms ease-out forwards;
+  }
+
+  .floating-label.life-label--loss {
+    color: var(--color-danger);
+  }
+}

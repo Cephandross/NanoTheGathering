@@ -1,0 +1,74 @@
+.stack-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.stack-panel-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-disabled);
+  flex-shrink: 0;
+}
+
+.stack-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 60px;
+}
+
+.stack-empty {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-disabled);
+  padding: 4px 0;
+}
+
+/* Stack items render LIFO — index 0 is top of stack (resolves first) */
+.stack-item {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  padding: 8px;
+  transition: border-color 0.15s;
+}
+
+.stack-item--top {
+  border-color: var(--color-gold-shadow);
+}
+
+.stack-item--prompt {
+  border-color: var(--color-gold);
+  background: var(--color-bg-raised);
+}
+
+.stack-item-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--color-gold);
+}
+
+.stack-item-type {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.stack-item-meta {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--color-text-disabled);
+  margin-top: 2px;
+}
+
+.stack-pass-btn {
+  width: 100%;
+  flex-shrink: 0;
+}

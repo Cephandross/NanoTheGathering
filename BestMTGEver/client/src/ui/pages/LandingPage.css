@@ -1,0 +1,170 @@
+/* ─── Landing Page ───────────────────────────────────────────────────────── */
+
+.landing {
+  min-height: 100vh;
+  background: var(--color-bg-deep);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px 64px;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 60px;
+  letter-spacing: 0.09em;
+  color: var(--color-gold);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 8px;
+}
+
+/* ─── Divider with ornament ──────────────────────────────────────────────── */
+
+.divider {
+  width: 150px;
+  height: 1px;
+  background: var(--color-gold-shadow);
+  margin: 30px auto;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.divider::before {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg-deep);
+  padding: 0 10px;
+  color: var(--color-gold);
+  font-size: 14px;
+}
+
+/* ─── CTA Buttons ────────────────────────────────────────────────────────── */
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-primary {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  padding: 14px 40px;
+  border: 1px solid var(--color-gold);
+  background: var(--color-bg-hover);
+  color: var(--color-gold);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cta-primary:hover {
+  background: var(--color-bg-active);
+  color: var(--color-gold-light);
+}
+
+.cta-secondary {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  padding: 14px 40px;
+  border: 1px solid var(--color-gold-shadow);
+  background: none;
+  color: var(--color-gold-muted);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.cta-secondary:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* ─── Feature Cards ──────────────────────────────────────────────────────── */
+
+.features {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 20px 80px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.feature-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 6px;
+  padding: 28px 24px;
+  flex: 1;
+  min-width: 240px;
+  max-width: 300px;
+  transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+  border-color: var(--color-gold-shadow);
+}
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.feature-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+/* ─── Footer strip ───────────────────────────────────────────────────────── */
+
+.landing-footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid var(--color-gold-dark);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-disabled);
+}

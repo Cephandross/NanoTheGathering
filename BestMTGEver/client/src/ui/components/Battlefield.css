@@ -1,0 +1,91 @@
+/* ─── Battlefield ────────────────────────────────────────────────────────── */
+
+.battlefield {
+  height: 100%;
+  min-height: 0;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  transition: border-color 0.2s;
+}
+
+.battlefield.priority-active {
+  border-color: var(--color-gold);
+  border-width: 2px;
+}
+
+/* Rows within the battlefield */
+.battlefield-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  flex: 1;
+  min-height: 0;
+}
+
+.battlefield-row--lands {
+  border-top: 1px solid var(--color-gold-dark);
+  padding-top: 8px;
+  flex: 0 0 auto;
+  min-height: 60px;
+}
+
+.battlefield-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-disabled);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ─── Land Stacks ────────────────────────────────────────────────────────── */
+
+.land-stack {
+  position: relative;
+  width: 100px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+/* The n-th card in a stack sits offset behind the front card */
+.land-stack .card-wrapper:nth-child(2) {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+}
+.land-stack .card-wrapper:nth-child(3) {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+.land-stack .card-wrapper:first-child {
+  position: relative;
+  z-index: 4;
+}
+
+.land-stack-count {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 9px;
+  color: var(--color-text-secondary);
+}
+
+/* Tapped land stack — rotate entire stack container */
+.land-stack.stack-tapped {
+  transform: rotate(90deg);
+  transform-origin: center center;
+  margin: 20px -20px;
+}

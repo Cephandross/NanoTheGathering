@@ -1,0 +1,285 @@
+/* ─── Card Wrapper ───────────────────────────────────────────────────────── */
+
+.card-wrapper {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: var(--color-bg-deep);
+  overflow: visible; /* counter badge sits outside the border */
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────── */
+
+.card-wrapper.card--battlefield {
+  width: 100px;
+  height: 140px;
+}
+
+.card-wrapper.card--hand {
+  width: 108px;
+  height: 152px;
+}
+
+.card-wrapper.card--gallery {
+  aspect-ratio: 5 / 7;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* ─── Card Image ─────────────────────────────────────────────────────────── */
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  object-fit: cover;
+  draggable: false;
+}
+
+.card-wrapper.card--gallery .card-image {
+  border-radius: 8px;
+}
+
+/* ─── Overlay Layer ──────────────────────────────────────────────────────── */
+
+.card-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Counter Badge ──────────────────────────────────────────────────────── */
+
+.counter-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-bg-deep);
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+  font-family: var(--font-display);
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.counter-badge[data-counter-type="-1/-1"] {
+  background: var(--color-danger);
+  color: var(--color-text-primary);
+}
+
+.counter-badge[data-counter-type="charge"],
+.counter-badge[data-counter-type="year"],
+.counter-badge[data-counter-type="relentless"] {
+  background: var(--color-gold-muted);
+  font-size: 7px;
+}
+
+/* Stack multiple badges vertically */
+.counter-badge:nth-child(2) { top: 18px; }
+.counter-badge:nth-child(3) { top: 43px; }
+
+/* ─── P/T Overlay ────────────────────────────────────────────────────────── */
+
+.pt-overlay {
+  position: absolute;
+  bottom: 10%;
+  right: 6%;
+  background: rgba(10, 8, 3, 0.88);
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+/* ─── Keyword Badges ─────────────────────────────────────────────────────── */
+
+.kw-badges {
+  position: absolute;
+  bottom: 10%;
+  left: 6%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+
+.kwbadge {
+  background: rgba(10, 8, 3, 0.88);
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-family: var(--font-display);
+  font-size: 7px;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.kwbadge--slumber {
+  border-color: var(--color-info);
+  color: #C0D4F0;
+}
+
+.kwbadge--indestructible {
+  border-color: var(--color-success);
+  color: #B0D4B0;
+}
+
+.kwbadge--overflow {
+  border-color: var(--color-gold-muted);
+  color: var(--color-gold-muted);
+}
+
+/* ─── Interactive States ─────────────────────────────────────────────────── */
+
+.card-wrapper.card--battlefield:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-6px);
+}
+
+.card-wrapper.card--hand:hover {
+  transform: translateY(-20px);
+  border-color: var(--color-gold);
+  z-index: 30;
+}
+
+.card-wrapper.card--gallery:hover {
+  transform: scale(1.05) translateY(-6px);
+  border-color: var(--color-gold);
+  z-index: 5;
+}
+
+/* Tapped state — rotate 90° with margin compensation */
+.card-wrapper.tapped {
+  transform: rotate(90deg);
+  transform-origin: center center;
+  /* 100px wide, 140px tall: compensate so tapped card fits its slot */
+  margin: 20px -20px;
+}
+
+.card-wrapper.tapped:hover {
+  transform: rotate(90deg) translateY(-6px);
+}
+
+/* Slumbered state */
+.card-wrapper.slumbered {
+  border-color: rgba(58, 106, 154, 0.7);
+}
+
+/* Triggered ability on stack */
+.card-wrapper.has-trigger-on-stack {
+  border-color: rgba(196, 68, 68, 0.6);
+}
+
+/* Token — dashed border */
+.card-wrapper.token {
+  border-style: dashed;
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+/* ─── TokenFace ──────────────────────────────────────────────────────────── */
+
+.token-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.token-face-color-bar {
+  height: 6px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.token-face-name {
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.token-face-type {
+  font-family: var(--font-body);
+  font-size: 7px;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.token-face-rules {
+  font-family: var(--font-body);
+  font-size: 7px;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  overflow: hidden;
+  flex: 1;
+}
+
+.token-face-pt {
+  font-family: var(--font-display);
+  font-size: 9px;
+  color: var(--color-gold);
+  text-align: right;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* ─── Card Back (for opponent's hand) ───────────────────────────────────── */
+
+.card-back {
+  width: 108px;
+  height: 152px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: var(--color-bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.card-back-inner {
+  width: 84px;
+  height: 124px;
+  border-radius: 4px;
+  border: 1px solid var(--color-gold-shadow);
+  background: var(--color-gold-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back-logo {
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-muted);
+  text-align: center;
+  padding: 8px;
+}

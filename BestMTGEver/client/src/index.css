@@ -1,0 +1,120 @@
+/* ─── Design Token Variables ─────────────────────────────────────────────── */
+
+:root {
+  /* Backgrounds */
+  --color-bg-deep:    #0A0803;
+  --color-bg-base:    #0F0D08;
+  --color-bg-surface: #161209;
+  --color-bg-raised:  #1F1A0E;
+  --color-bg-hover:   #2A2210;
+  --color-bg-active:  #362C14;
+
+  /* Gold scale */
+  --color-gold:        #C9A84C;
+  --color-gold-light:  #E8D48B;
+  --color-gold-shadow: #8B6914;
+  --color-gold-muted:  #A89060;
+  --color-gold-dark:   #504030;
+  --color-gold-deep:   #2E1E0A;
+
+  /* Text */
+  --color-text-primary:   #F0E6C8;
+  --color-text-secondary: #A89060;
+  --color-text-disabled:  #504030;
+
+  /* Semantic */
+  --color-danger:  #C44444;
+  --color-success: #4A8A5A;
+  --color-info:    #3A6A9A;
+
+  /* Mana colors */
+  --mana-W-bg:   #E8E4C8; --mana-W-text: #3A3010;
+  --mana-U-bg:   #1A4A8A; --mana-U-text: #C0D4F0;
+  --mana-B-bg:   #2A1830; --mana-B-text: #C8B0C8;
+  --mana-R-bg:   #8A2A18; --mana-R-text: #F0C0B0;
+  --mana-G-bg:   #1A5A28; --mana-G-text: #B0D4B0;
+  --mana-C-bg:   var(--color-bg-raised); --mana-C-text: var(--color-text-disabled);
+
+  /* Card frame color bars */
+  --frame-W: #CEC8A0;
+  --frame-U: #1A4A8A;
+  --frame-B: #1A0E22;
+  --frame-R: #8A2418;
+  --frame-G: #1A5A28;
+  --frame-M: #8B6914;
+  --frame-A: #2A2A2A;
+
+  /* Card art backgrounds (when no image) */
+  --art-W: #1E1C14;
+  --art-U: #0A1220;
+  --art-B: #0C080E;
+  --art-R: #1A0802;
+  --art-G: #081408;
+  --art-M: #140E02;
+  --art-A: #181818;
+
+  /* Typography */
+  --font-display: 'Eagle Lake', Georgia, serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+}
+
+/* ─── Reset and Base ─────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-gold-light);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+
+.btn {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  padding: 12px 32px;
+  border: 1px solid var(--color-gold-shadow);
+  background: none;
+  color: var(--color-gold);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-gold);
+}
+
+.btn.btn--primary {
+  background: var(--color-bg-hover);
+  border-color: var(--color-gold);
+}
+
+.btn:disabled {
+  color: var(--color-text-disabled);
+  border-color: var(--color-gold-dark);
+  background: none;
+  cursor: not-allowed;
+}

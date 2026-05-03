@@ -1,0 +1,125 @@
+/* ─── Deck List Page ──────────────────────────────────────────────────────── */
+
+.decklist-page {
+  padding: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.decklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--color-gold-shadow);
+  padding-bottom: 16px;
+}
+
+.decklist-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--color-gold);
+}
+
+.decklist-header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.decklist-file-input {
+  display: none;
+}
+
+/* ─── Empty State ─────────────────────────────────────────────────────────── */
+
+.decklist-empty {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-text-disabled);
+  text-align: center;
+  padding: 64px 0;
+}
+
+/* ─── Deck Cards Grid ─────────────────────────────────────────────────────── */
+
+.decklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.decklist-card {
+  background: var(--color-bg-surface);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s;
+}
+
+.decklist-card:hover {
+  border-color: var(--color-gold-shadow);
+}
+
+.decklist-card--active {
+  border-color: var(--color-gold);
+  background: var(--color-bg-raised);
+}
+
+.decklist-card-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+
+.decklist-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.decklist-meta-item {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.decklist-meta-sep {
+  color: var(--color-text-disabled);
+  font-size: 11px;
+}
+
+.decklist-card-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.decklist-btn {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 8px 16px;
+}
+
+.btn--active {
+  background: var(--color-bg-active);
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+.decklist-btn--danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.decklist-btn--danger:hover {
+  background: rgba(196, 68, 68, 0.1);
+  border-color: var(--color-danger);
+}

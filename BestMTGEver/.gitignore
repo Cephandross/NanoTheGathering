@@ -1,0 +1,4 @@
+client/dist/
+client/public/images/cards/m21/
+server/node_modules/
+client/node_modules/

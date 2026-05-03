@@ -1,0 +1,24 @@
+/* ─── Hand ───────────────────────────────────────────────────────────────── */
+
+.hand {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 8px 12px;
+  min-height: 172px; /* card height + hover lift */
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+/* Scrollbar styling */
+.hand::-webkit-scrollbar {
+  height: 4px;
+}
+.hand::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+.hand::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 2px;
+}

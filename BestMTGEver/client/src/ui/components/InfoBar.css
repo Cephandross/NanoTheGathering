@@ -1,0 +1,116 @@
+/* ─── InfoBar ────────────────────────────────────────────────────────────── */
+
+.info-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.info-bar--bottom {
+  border-top: 1px solid var(--color-gold-shadow);
+}
+
+.info-bar-slot {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* Life total */
+.info-bar-life {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--color-text-primary);
+  min-width: 44px;
+  text-align: center;
+  line-height: 1;
+}
+
+.info-bar-life.life-low {
+  color: var(--color-danger);
+}
+
+/* Zone counts */
+.info-bar-zones {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.zone-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.zone-count-label {
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-disabled);
+  text-transform: uppercase;
+}
+
+.zone-count-value {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* Mana pips */
+.info-bar-mana {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mana-pip {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.mana-pip--empty {
+  background: transparent;
+  border: 1px solid var(--color-gold-dark);
+  color: var(--color-text-disabled);
+}
+
+.mana-pip--W { background: var(--mana-W-bg); color: var(--mana-W-text); }
+.mana-pip--U { background: var(--mana-U-bg); color: var(--mana-U-text); }
+.mana-pip--B { background: var(--mana-B-bg); color: var(--mana-B-text); }
+.mana-pip--R { background: var(--mana-R-bg); color: var(--mana-R-text); }
+.mana-pip--G { background: var(--mana-G-bg); color: var(--mana-G-text); }
+.mana-pip--C { background: var(--mana-C-bg); color: var(--mana-C-text); border: 1px solid var(--color-gold-dark); }
+
+/* Bottom bar extras */
+.info-bar-phase {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--color-gold-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.info-bar-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
